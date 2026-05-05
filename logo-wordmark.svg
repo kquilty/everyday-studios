@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 32" role="img" aria-label="Everyday Studios">
+  <title>Everyday Studios</title>
+  <!-- Mark -->
+  <circle cx="11" cy="12" r="5" fill="currentColor"/>
+  <rect x="0" y="21" width="22" height="2" rx="1" fill="currentColor"/>
+  <!-- Wordmark. For pixel-perfect distribution, outline this text in Figma/Illustrator. -->
+  <text x="34" y="22"
+        font-family="Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif"
+        font-size="17"
+        font-weight="500"
+        letter-spacing="-0.3"
+        fill="currentColor">Everyday Studios</text>
+</svg>
