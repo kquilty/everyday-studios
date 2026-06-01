@@ -32,319 +32,10 @@
 
   <link rel="preconnect" href="https://rsms.me/" />
   <link rel="stylesheet" href="https://rsms.me/inter/inter.css" />
+  <link rel="stylesheet" href="/styles.css" />
 
-  <style>
-    :root {
-      --bg: #ffffff;
-      --ink: #111111;
-      --muted: #6b6b6b;
-      --hairline: #ececec;
-      --input-bg: #ffffff;
-      --focus-ring: rgba(0,0,0,0.05);
-      --ok: #1a7f37;
-      --err: #b42318;
-      --max: 640px;
-    }
-
-    /* OS-level dark mode — only when the user hasn't picked manually */
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) {
-        --bg: #0b0b0b;
-        --ink: #f0f0f0;
-        --muted: #8a8a8a;
-        --hairline: #1d1d1d;
-        --input-bg: #141414;
-        --focus-ring: rgba(255,255,255,0.07);
-        --ok: #4ac26b;
-        --err: #ff6b5c;
-      }
-    }
-
-    /* Manual override via the toggle */
-    :root[data-theme="dark"] {
-      --bg: #0b0b0b;
-      --ink: #f0f0f0;
-      --muted: #8a8a8a;
-      --hairline: #1d1d1d;
-      --input-bg: #141414;
-      --focus-ring: rgba(255,255,255,0.07);
-      --ok: #4ac26b;
-      --err: #ff6b5c;
-    }
-
-    * { box-sizing: border-box; }
-
-    html, body {
-      margin: 0;
-      padding: 0;
-      background: var(--bg);
-      color: var(--ink);
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      font-feature-settings: 'ss01', 'cv11';
-      -webkit-font-smoothing: antialiased;
-      -moz-osx-font-smoothing: grayscale;
-      line-height: 1.55;
-    }
-
-    body {
-      min-height: 100vh;
-      display: flex;
-      flex-direction: column;
-    }
-
-    a {
-      color: var(--ink);
-      text-decoration: none;
-      border-bottom: 1px solid var(--ink);
-      padding-bottom: 1px;
-      transition: opacity 120ms ease;
-    }
-    a:hover { opacity: 0.6; }
-
-    .wrap {
-      width: 100%;
-      max-width: var(--max);
-      margin: 0 auto;
-      padding: 0 28px;
-    }
-
-    header {
-      padding-top: clamp(40px, 8vh, 96px);
-      padding-bottom: 8px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .mark {
-      display: inline-flex;
-      align-items: center;
-      gap: 0px;
-      font-weight: 300;
-      letter-spacing: -0.015em;
-      font-size: 50px;
-      letter-spacing: 4px;
-    }
-
-    .mark .logo {
-      width: 100px;
-      color: var(--ink);
-      flex-shrink: 0;
-    }
-   
-    .theme-toggle {
-      appearance: none;
-      background: transparent;
-      border: 1px solid var(--hairline);
-      border-radius: 999px;
-      width: 32px;
-      height: 32px;
-      padding: 0;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--muted);
-      cursor: pointer;
-      transition: color 120ms ease, border-color 120ms ease;
-      flex-shrink: 0;
-    }
-    .theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
-    .theme-toggle:focus-visible {
-      outline: none;
-      box-shadow: 0 0 0 3px var(--focus-ring);
-      border-color: var(--muted);
-    }
-    .theme-toggle svg { width: 16px; height: 16px; display: block; }
-
-    /* Default: show sun in light, moon in dark — driven by OS unless data-theme overrides */
-    .theme-toggle .icon-moon { display: none; }
-    @media (prefers-color-scheme: dark) {
-      :root:not([data-theme="light"]) .theme-toggle .icon-sun { display: none; }
-      :root:not([data-theme="light"]) .theme-toggle .icon-moon { display: block; }
-    }
-    :root[data-theme="dark"] .theme-toggle .icon-sun { display: none; }
-    :root[data-theme="dark"] .theme-toggle .icon-moon { display: block; }
-    :root[data-theme="light"] .theme-toggle .icon-sun { display: block; }
-    :root[data-theme="light"] .theme-toggle .icon-moon { display: none; }
-
-    main {
-      flex: 1;
-      padding-top: clamp(48px, 10vh, 120px);
-      padding-bottom: 80px;
-    }
-
-    h1 {
-      font-size: clamp(28px, 4.2vw, 38px);
-      font-weight: 500;
-      letter-spacing: -0.02em;
-      line-height: 1.2;
-      margin: 0 0 24px;
-    }
-
-    h1 .soft { color: var(--muted); font-weight: 400; }
-
-    p.lede {
-      font-size: 17px;
-      color: var(--muted);
-      margin: 0 0 48px;
-      max-width: 56ch;
-    }
-
-    section {
-      padding: 32px 0;
-      border-top: 1px solid var(--hairline);
-    }
-
-    section:first-of-type { border-top: none; padding-top: 0; }
-
-    .eyebrow {
-      font-size: 12px;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--muted);
-      margin: 0 0 16px;
-      font-weight: 500;
-    }
-
-    .product {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 16px;
-      flex-wrap: wrap;
-    }
-
-    .product .name {
-      font-size: 18px;
-      font-weight: 500;
-      letter-spacing: -0.01em;
-    }
-
-    .product .desc {
-      color: var(--muted);
-      font-size: 15px;
-      margin-top: 4px;
-    }
-
-    .product .link {
-      font-size: 14px;
-      color: var(--muted);
-      border-bottom-color: var(--hairline);
-    }
-
-    /* Form */
-    form {
-      display: grid;
-      gap: 14px;
-      max-width: 480px;
-    }
-
-    label {
-      display: block;
-      font-size: 13px;
-      color: var(--muted);
-      margin-bottom: 6px;
-    }
-
-    input[type="text"],
-    input[type="email"],
-    textarea {
-      width: 100%;
-      font: inherit;
-      font-size: 15px;
-      color: var(--ink);
-      background: var(--input-bg);
-      border: 1px solid var(--hairline);
-      border-radius: 6px;
-      padding: 10px 12px;
-      transition: border-color 120ms ease, box-shadow 120ms ease;
-    }
-
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: var(--muted);
-      box-shadow: 0 0 0 3px var(--focus-ring);
-    }
-
-    textarea {
-      min-height: 120px;
-      resize: vertical;
-      font-family: inherit;
-    }
-
-    button {
-      justify-self: start;
-      font: inherit;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--bg);
-      background: var(--ink);
-      border: 1px solid var(--ink);
-      border-radius: 6px;
-      padding: 10px 18px;
-      cursor: pointer;
-      transition: opacity 120ms ease;
-    }
-    button:hover { opacity: 0.85; }
-    button:disabled { opacity: 0.5; cursor: default; }
-
-    /* Honeypot — visually hidden, accessibility hidden, kept off-screen */
-    .hp {
-      position: absolute !important;
-      left: -10000px !important;
-      top: auto !important;
-      width: 1px !important;
-      height: 1px !important;
-      overflow: hidden !important;
-    }
-
-    .form-status {
-      font-size: 14px;
-      color: var(--muted);
-      min-height: 1.4em;
-    }
-    .form-status.ok { color: var(--ok); }
-    .form-status.err { color: var(--err); }
-
-    footer {
-      padding: 32px 0 40px;
-      border-top: 1px solid var(--hairline);
-      font-size: 13px;
-      color: var(--muted);
-      display: flex;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 16px;
-    }
-
-    footer a {
-      color: var(--muted);
-      border-bottom-color: var(--hairline);
-    }
-
-    footer .mark {
-      font-size: 14px;
-      font-weight: 600;
-      letter-spacing: -0.01em;
-      gap: 8px;
-      color: var(--ink);
-    }
-
-    footer .mark .logo {
-      width: 20px;
-      height: 20px;
-    }
-
-    footer .tagline {
-      font-style: italic;
-      color: var(--muted);
-    }
-
-    @media (max-width: 480px) {
-      .product { flex-direction: column; align-items: flex-start; gap: 4px; }
-    }
-  </style>
+  <!-- Cloudflare Turnstile -->
+  <script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
   <div class="wrap">
@@ -355,22 +46,6 @@
         </svg>
         Everyday<span style="font-weight: 600;">Studios</span>
       </span>
-      <button class="theme-toggle" id="theme-toggle" type="button" aria-label="Toggle color theme" title="Toggle color theme">
-        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="4"/>
-          <line x1="12" y1="2.5" x2="12" y2="4.5"/>
-          <line x1="12" y1="19.5" x2="12" y2="21.5"/>
-          <line x1="2.5" y1="12" x2="4.5" y2="12"/>
-          <line x1="19.5" y1="12" x2="21.5" y2="12"/>
-          <line x1="5.2" y1="5.2" x2="6.6" y2="6.6"/>
-          <line x1="17.4" y1="17.4" x2="18.8" y2="18.8"/>
-          <line x1="5.2" y1="18.8" x2="6.6" y2="17.4"/>
-          <line x1="17.4" y1="6.6" x2="18.8" y2="5.2"/>
-        </svg>
-        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
-        </svg>
-      </button>
     </header>
 
     <main>
@@ -383,7 +58,7 @@
         Everyday Studios is an independent software company. We make a small number of careful products, built with patience and purpose.
       </p>
 
-      <section>
+      <!-- <section>
         <p class="eyebrow" style="margin-bottom: 10px;">Currently building</p>
         <div class="product">
           <div>
@@ -392,11 +67,11 @@
           </div>
           <a class="link" href="https://earlier.me" target="_blank" rel="noopener">earlier.me &rarr;</a>
         </div>
-      </section>
-       
+      </section> -->
+
       <section>
         <p class="eyebrow">Get in touch</p>
-        <form id="contact" action="https://formspree.io/f/xjglkyzz" method="POST" novalidate>
+        <form id="contact" action="https://everyday-studios-contact.kquilty.workers.dev" method="POST" novalidate>
           <div>
             <!-- <label for="name">Your name</label> -->
             <input id="name" name="name" type="text" autocomplete="name" placeholder="Name" />
@@ -410,14 +85,14 @@
             <textarea id="message" name="message" placeholder="Message" required></textarea>
           </div>
 
-          <!-- Honeypot: bots fill this; humans never see it. Formspree also supports _gotcha as a built-in honeypot. -->
+          <!-- Honeypot: bots fill this; humans never see it. -->
           <div class="hp" aria-hidden="true">
             <label for="website">Leave this field empty</label>
             <input id="website" name="_gotcha" type="text" tabindex="-1" autocomplete="off" />
           </div>
 
-          <!-- Where Formspree sends a copy. Replace if you want a different reply-to behavior. -->
-          <input type="hidden" name="_subject" value="New message from everydaystudios.com" />
+          <!-- Cloudflare Turnstile: token is verified by the Worker before sending. -->
+          <div class="cf-turnstile" data-sitekey="0x4AAAAAADc8ugT4FwG3tWmb" data-theme="auto"></div>
 
           <button type="submit" id="submit-btn">Send</button>
           <div class="form-status" id="status" role="status" aria-live="polite"></div>
@@ -430,16 +105,13 @@
         <svg class="logo" viewBox="0 3.6 100 100" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <path d="M 68.48 27.98 L 65.06 25.19 L 61.26 22.83 L 57.10 21.00 L 52.64 19.79 L 47.98 19.26 L 43.22 19.43 L 38.47 20.35 L 33.84 22.01 L 29.46 24.41 L 25.45 27.50 L 21.91 31.23 L 18.96 35.53 L 16.69 40.29 L 15.17 45.41 L 14.47 50.78 L 14.62 56.24 L 15.64 61.66 L 17.52 66.91 L 20.22 71.83 L 23.70 76.30 L 27.87 80.18 L 32.63 83.37 L 37.85 85.78 L 43.42 87.33 L 49.17 87.97 L 54.96 87.67 L 60.63 86.46 L 66.01 84.34 L 70.98 81.39 L 75.37 77.69 L 79.08 73.34 L 81.99 68.47 L 84.03 63.23 L 85.14 57.79 L 85.30 52.31 L 84.49 46.98 L 82.76 41.98 L 80.15 37.51 L 76.69 33.80 L 72.02 31.52 L 70.87 32.48 L 71.18 37.15 L 71.59 41.06 L 71.63 44.71 L 71.29 48.14 L 70.58 51.35 L 69.53 54.33 L 68.16 57.06 L 66.51 59.53 L 64.60 61.72 L 62.46 63.60 L 60.14 65.17 L 57.65 66.41 L 55.04 67.31 L 52.35 67.85 L 49.61 68.02 L 46.86 67.82 L 44.15 67.25 L 41.52 66.30 L 39.02 64.98 L 36.70 63.30 L 34.61 61.28 L 32.81 58.95 L 31.33 56.34 L 30.23 53.49 L 29.54 50.45 L 29.31 47.28 L 29.55 44.04 L 30.29 40.81 L 31.53 37.66 L 33.27 34.67 L 35.49 31.92 L 38.16 29.49 L 41.23 27.46 L 44.66 25.89 L 48.35 24.86 L 52.24 24.42 L 56.21 24.60 L 60.17 25.44 L 63.99 26.94 L 67.52 29.13 Z" fill="currentColor"/>
         </svg>
-        Everyday Studios
+        Everyday Studios Group LLC
       </span>
-      <em class="tagline">Not a day without a line.</em>
-      <span>&copy; <span id="yr"></span> · Everyday Studios Group LLC</span>
+      <a href="https://buymeacoffee.com/kquilty" target="_blank" rel="noopener">Buy us a coffee &nbsp;→</a>
     </footer>
   </div>
 
   <script>
-    document.getElementById('yr').textContent = new Date().getFullYear();
-
     // Progressive enhancement: AJAX submit so the user stays on the page.
     // Falls back to a normal POST if JS is disabled.
     const form = document.getElementById('contact');
@@ -448,7 +120,7 @@
 
     form.addEventListener('submit', async (e) => {
       // If the form action still has the placeholder, let it submit normally so you notice.
-      if (form.action.includes('YOUR_FORM_ID')) return;
+      if (form.action.includes('YOUR_WORKER_URL')) return;
 
       e.preventDefault();
       status.className = 'form-status';
@@ -476,21 +148,11 @@
         status.textContent = 'Network error. Please email kquilty@gmail.com.';
       } finally {
         btn.disabled = false;
+        // Turnstile tokens are single-use; refresh the widget for any retry.
+        if (window.turnstile) try { window.turnstile.reset(); } catch (e) {}
       }
     });
 
-    // Theme toggle: cycles light <-> dark, falling away from current OS preference on first click.
-    const themeBtn = document.getElementById('theme-toggle');
-    themeBtn.addEventListener('click', () => {
-      const root = document.documentElement;
-      const current = root.getAttribute('data-theme');
-      let next;
-      if (current === 'dark') next = 'light';
-      else if (current === 'light') next = 'dark';
-      else next = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'light' : 'dark';
-      root.setAttribute('data-theme', next);
-      try { localStorage.setItem('theme', next); } catch (e) {}
-    });
   </script>
 </body>
 </html>
