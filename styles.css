@@ -266,6 +266,20 @@ footer a {
   border-bottom-color: var(--hairline);
 }
 
+.footer-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 18px;
+}
+
+/* Icon-only links: no underline, inherit the muted footer tone */
+footer a.social {
+  display: inline-flex;
+  border-bottom: 0;
+  padding-bottom: 0;
+  color: var(--muted);
+}
+
 footer .mark {
   font-size: 14px;
   font-weight: 600;
