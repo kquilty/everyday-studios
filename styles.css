@@ -275,9 +275,15 @@ footer a {
 /* Icon-only links: no underline, inherit the muted footer tone */
 footer a.social {
   display: inline-flex;
+  align-items: center;
   border-bottom: 0;
   padding-bottom: 0;
   color: var(--muted);
+}
+
+/* Drop the inline-SVG baseline gap so the icon centers with the text */
+footer a.social svg {
+  display: block;
 }
 
 footer .mark {
