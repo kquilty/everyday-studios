@@ -231,6 +231,105 @@ button:disabled { opacity: 0.5; cursor: default; }
 }
 .btn:hover { opacity: 0.85; }
 
+/* Give / thanks options — a primary CTA with quieter direct alternatives */
+.give { display: grid; gap: 20px; justify-items: start; }
+
+.give-alt {
+  display: inline-flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.give-alt-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 4px;
+}
+
+/* Secondary, outlined variant of .btn — keeps the page monochrome */
+.btn-alt {
+  display: inline-flex;
+  align-items: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 6px;
+  padding: 9px 16px;
+  transition: border-color 120ms ease, opacity 120ms ease;
+}
+.btn-alt:hover { border-color: var(--muted); opacity: 1; }
+
+.give-note {
+  font-size: 13px;
+  color: var(--muted);
+  margin: 0;
+  max-width: 52ch;
+}
+
+/* Venmo landing — QR is the reliable path; tap-to-open is the fallback */
+.pay-to {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+  border: 1px solid var(--hairline);
+  border-radius: 8px;
+  padding: 14px 16px;
+  margin: 0 0 24px;
+}
+.pay-to .to-label {
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.pay-to .handle { font-size: 17px; font-weight: 600; letter-spacing: -0.01em; }
+
+.copy-btn {
+  justify-self: auto;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink);
+  background: transparent;
+  border: 1px solid var(--hairline);
+  border-radius: 5px;
+  padding: 4px 10px;
+}
+.copy-btn:hover { opacity: 1; border-color: var(--muted); }
+
+.qr-card {
+  border: 1px solid var(--hairline);
+  border-radius: 10px;
+  padding: 24px;
+  text-align: center;
+}
+.qr-card .qr-img {
+  width: 240px;
+  height: 240px;
+  max-width: 100%;
+  border-radius: 8px;
+  background: #fff;
+  padding: 10px;
+  border: 1px solid var(--hairline);
+}
+.qr-hint { font-size: 14px; color: var(--muted); margin: 16px auto 0; max-width: 44ch; }
+
+.fallback { font-size: 14px; color: var(--muted); }
+.fallback summary {
+  cursor: pointer;
+  font-weight: 500;
+  color: var(--ink);
+  list-style: none;
+}
+.fallback summary::-webkit-details-marker { display: none; }
+.fallback ol { padding-left: 20px; margin: 12px 0 0; }
+.fallback li { margin-bottom: 8px; }
+
 /* Honeypot — visually hidden, accessibility hidden, kept off-screen */
 .hp {
   position: absolute !important;
